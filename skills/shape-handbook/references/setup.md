@@ -2,7 +2,13 @@
 
 ## Before creating anything
 
-Create neither the workspace nor the area: if one is missing, say so and stop. Where the area already has a handbook, write only what the request asks for and the handbook lacks. A folder without a marker is adopted only on request, within the scope asked. When adopting, keep the owner's content, and settle conflicting conventions and duplicate or malformed markers before changing them.
+Confirm that the workspace and area exist. If either is missing, identify
+it and stop. Create neither. Where a handbook already exists, supply only
+what the user asked for and the handbook lacks.
+
+Adopt a folder without a marker only on request. Keep the owner's content.
+Resolve conflicting conventions and duplicate or malformed markers
+before changing them.
 
 ## Layout
 
@@ -14,26 +20,61 @@ Create neither the workspace nor the area: if one is missing, say so and stop. W
   playbooks/<name>/playbook-<name>.md
 ```
 
-Create the README, which creates the folder, and only the folders the request needs; a handbook with only a README is valid. Add no filler guidance or scripts. If the request also asks for guidance, go on to its references. Setup alone calls for no review of what the handbook already holds. It changes no other handbook's README: report what those now lack.
+Create the handbook folder and README together. The README can stand
+alone. Add other folders only for requested guidance, following the
+relevant references. Leave out placeholder material and scripts the
+work does not need.
+
+Setup alone calls for no review of existing guidance. Leave other
+handbooks' READMEs alone and report any missing links there.
 
 ## The README
 
-Adapt [this skill's README starter](../assets/handbook-readme.md), titled for the area. The README says what the handbook is for, its workspace and area (links to the two folders), the handbooks that also apply (each one in a folder above the area, up to the workspace root), where the area's work is kept, inside the area or not, and where each piece of guidance is, linking only what exists. Given no purpose, describe the area's work from its files and say in the report that you did. A handbook with no guidance yet says so.
+For a new README or a requested rewrite, adapt the
+[README starter](../assets/handbook-readme.md). Write for someone who
+has neither this skill nor the setup conversation.
 
-Keep every point of the starter's account of how to use the handbook, its paragraph on findings and saved reports included, in words that fit: a reader must need neither this skill nor the setup conversation. Do not reproduce the methodology or present this skill's limits as rules for ordinary work. Put the account in a separate linked file only when its length or an existing file makes that useful. A later rewrite of the README follows this section alone.
+- Name the area and purpose. If the user gave no purpose, infer it from
+  the area's files and say so in your report.
+- Link to the workspace, the area and each applicable handbook above it
+  through the workspace root. Identify where the work lives, including
+  any location outside the area.
+- Start from tasks readers will recognize. Link to the guidance that
+  exists, including Checks that apply independently of a Playbook.
+  Say when there is no guidance yet.
+- Preserve every point of the starter's directions for use, including
+  proposals, findings and saved reports. Use language that fits the
+  area. Link to a separate account only when its length or an existing
+  file makes that useful.
+
+Leave out the methodology and restrictions specific to this maintenance
+skill. People doing ordinary work follow the permissions of their tasks.
+
+For adoption, a marker alone can complete an existing README. Preserve
+the rest unless the request covers a change. Report missing directions
+for use. A narrow edit corrects the links and instructions it affects
+within scope. For a requested handoff, make sure someone starting from
+the README can find and use the guidance without a briefing.
 
 ## The marker
 
-The README carries exactly one marker, on a line of its own near the top:
+Put one marker on its own line near the top of the README. This example
+is for an area one folder below the workspace root.
 
 ```html
 <!-- trellis:handbook {"format":1,"workspace":"../.."} -->
 ```
 
-`workspace` is the relative path from the handbook to the workspace: one `..` for the handbook folder and one more for each folder between the area and the workspace root. That is `..` when the area is the workspace, `../..` one folder down, `../../..` two down. `format` is always `1`. The marker identifies a handbook; it does not make every file in the folder the handbook's.
+Keep `format` at `1`. Count one `..` from the handbook to the area and
+one for each level from the area to the workspace. Use `..` at the root,
+`../..` one level down and `../../..` two levels down.
 
-Write a marker only after checking that its path leads to the workspace. Correct one that disagrees with where the handbook is when the request includes handbook edits; otherwise report it.
+Verify that the path reaches the workspace before writing the marker.
+Correct a wrong path when the request includes handbook edits. Otherwise
+report it. A marker identifies the handbook without conferring ownership
+of other files.
 
 ## The pointer
 
-Setup and adoption end with the [report](../SKILL.md#report), which holds the pointer text to give the user.
+End setup or adoption with the [report](../SKILL.md#report). If the
+applicable instructions lack a pointer, give the user the text to add.

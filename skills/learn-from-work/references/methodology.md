@@ -1,77 +1,237 @@
-# Working methods that outlast a session
+# A handbook for the way you work
 
 ## Why keep a handbook
 
-Writing, research, planning, and work with customers or teammates teach us both about the task at hand and about how to do similar tasks well. Drafts, notes, plans, and completed results record the work. A handbook keeps the methods that will help with the next task.
+Some of the most useful things you learn on a project concern how to
+do the work itself. You develop a feel for which source to trust, when
+a shortcut is safe and what deserves a second look. A handbook gives
+that judgment a form you can examine, use again and improve.
 
-For an AI agent entering a new task, a request and a nearby file rarely explain the whole working arrangement: where the current plan is, how much detail a draft needs, which source supports a conclusion, who reviews a change, what else needs checking when something changes, and what would establish that the work is adequate. A handbook answers these recurring questions without anyone reconstructing past conversations.
+A research report might say, “Six of the eight people we interviewed
+mentioned delays.” The researchers recruited people through a complaints
+service. They could describe those interviews but had no basis for
+estimating how common delays were among all customers. During review,
+the writer and an agent compare a chart caption with the sample and
+catch “Most customers experience delays.” Once they fix the caption,
+the finished report gives little indication of how they caught the error.
 
-A handbook's practical value depends on agents finding and applying the relevant material, and on people maintaining that material as the work changes. Writing guidance, having agents find it, and having it applied well are separate achievements.
+The next study may have a different sample and a different subject.
+What carries over is the habit of comparing the group a claim describes
+with the group the evidence actually covers, even in a caption. That
+observation belongs where you and your agent will look when reviewing
+the next report.
 
-Trellis provides two skills, the instructions an agent follows to maintain handbooks. Shape Handbook writes and reviews handbooks at a user's request; Learn From Work proposes improvements from experience the user selects. Two of their rules exist because writing guidance secures only the first of those achievements. A handbook's README explains how to use its guidance without Trellis, because those who apply a handbook in ordinary work may not have Trellis. And after Shape Handbook writes to a handbook, its report begins with what remains for the user to do, because guidance that agents cannot find changes nothing about how they work. That step is typically adding a pointer to the handbook in the project's `AGENTS.md`, the instruction file agents read.
+Writing down the reasoning also gives someone else a way to question it.
+A colleague can see where the distinction matters, identify a case you
+overlooked and suggest a change. You can work on the method together
+without having access to each other's sessions.
+
+Trellis provides two skills for keeping a handbook. **Shape Handbook**
+writes or reviews guidance at the user's request. **Learn From Work**
+examines experience the user selects and proposes improvements. People
+and agents can use the resulting files without either skill. The
+handbook's README helps a contributor find the guidance for a task.
+A link in the instructions an agent reads, often `AGENTS.md`, gives the
+agent a way in too.
 
 ## The work and its method
 
-An area's working files hold what people are trying to accomplish, whether an article, a research brief, a team plan, or a response to a customer, with its current content, decisions, and results. The handbook explains how contributors approach, carry out, and review that work. Requirements can sit in either place: a requirement for a particular piece of work stays with that work, and a rule about how such work is done belongs in the handbook.
+An area is the project folder or part of it where a body of work lives.
+Its files hold plans, drafts, assignments, requirements, decisions and
+results. Its handbook keeps the method contributors can carry from one
+assignment to the next.
 
-For example, a team's weekly plan records priorities, dates, and responsibilities. Its handbook can hold a Practice that explains how to agree priorities, a Check that asks whether each commitment has a responsible person and a deadline, and a Playbook that describes the planning meeting; these are the three kinds of guidance described below. The agreed plan and the meeting's actual outcomes stay in the team's working files.
+A weekly plan records who promised what and when it falls due. The
+handbook can explain how the team distinguishes an estimate from a
+commitment, what evidence a reviewer needs and how the planning meeting
+runs. Next week the plan changes. The method may still serve.
 
-This keeps the handbook focused on reusable methods without making it a second copy of current work. A copy would go stale as the work moved on and leave readers two accounts to reconcile, so a handbook links to the authoritative source and explains how it applies. The distinction holds statement by statement, not file by file: a reusable meeting agenda and the current action list need different homes even when they share a page.
+The distinction holds even within a single document. A meeting agenda
+and today's action list may share a page. A reusable agenda can become
+a starter in the handbook. A link to the action list lets the next
+contributor check the current assignments without leaving the team a
+second copy to maintain.
 
 ## Three kinds of guidance
 
-A handbook organizes reusable methods as Practices, Checks, and Playbooks. A user does not have to choose among them. One improvement often clarifies a Practice and strengthens a Check together, so a request states the outcome it needs without naming a kind, and each statement goes where its role puts it: a way of working in a Practice, an expectation in a Check, a procedure in a Playbook.
+The form of guidance depends on what a contributor needs to do. One
+decision can warrant a Practice for the writer, a Check for the reviewer
+and a step in a Playbook the team already uses. A single useful Practice
+can also be a complete handbook alongside its README.
 
 ### Practices
 
-A Practice explains how to work in a particular area: who is responsible for what, which distinctions matter, the conventions its writing follows, how to choose a method, and how to read evidence. A Practice belongs in a handbook when it changes a real working decision and is specific enough to apply. Generic advice does not qualify by being true: every reader spends time on it, and no decision changes.
+A Practice explains a recurring decision. It connects something people
+can recognize in the work to a choice and the reason for it. That choice
+might concern a writing convention, the division of responsibility or
+which source to trust.
 
-A Practice starts from the area's actual content and existing instructions. The owner (whoever decides policy for the area, often the user) can establish a convention by stating it. A pattern observed in the files is weaker ground: repetition, like the accidental arrangement of files, proves neither that anyone adopted it nor that it helps. A rule inferred from a pattern therefore stays marked as proposed until the owner accepts it, and a handbook keeps what has been adopted apart from what has only been observed or suggested.
+Consider a concert notice. “Online sales closed” leaves open the
+possibility of buying tickets at the door. “Sold out” can persuade a
+reader to stay home. A writer who knows why the difference matters can
+make the same judgment at another venue that also sells tickets by phone.
 
-Practices are organized around the questions readers bring, with a short way in and each detail stated in one place, so that a reader can start where the task requires, with no set reading order.
+The person who sets policy for the area is its owner, often the person
+asking for the edit. An owner can establish a convention directly. The
+last ten notices might all use the same wording because the venue had
+only one sales outlet. That pattern alone tells a writer little about
+the rule for the eleventh.
+
+A Practice earns its place when it changes what a contributor does.
+Organizing Practices by the decisions readers face lets them go
+straight to the one they need. Each rule then has one place to change.
 
 ### Checks
 
-A Check states an expectation and how to examine it: when it applies, what it requires, how to verify it, and what each outcome means, clearly enough for another reviewer to repeat the examination. Work has to meet its expectations however it was produced, so a Check applies to any work its conditions cover, including work that follows no Playbook.
+A Check states an expectation and how to judge whether the work meets
+it. Its scope includes the stage of the work. An editor can discuss a
+draft with the ticket count still open. A notice ready for publication
+needs evidence for the claim it makes. Each adopted Check applies when
+its conditions hold, however the work was produced.
 
-Many important Checks require judgment: the clarity of writing, the completeness of an argument, the agreement between a report and its notes, the strength of evidence. Automation can support a Check without completing the judgment it requires: a link validator establishes that a target exists, and a reviewer still decides whether the target supports the claim. The same holds for anything that shows only that text exists: reading a Check, completing the headings of a form, or passing such an automated validation is not evidence that the work is adequate.
+For a sellout claim, a closed sales page gives the reviewer too little
+evidence. Requiring every notice to list every outlet would go too far.
+The reviewer needs to identify the outlets for this concert and compare
+their remaining allocations with the wording of the notice.
 
-A Check is applied to work as it is presented. A precise open question can be an adequate contribution to a draft, while a claim presented as settled needs its evidence, and a Check of readiness applies when someone claims the work is ready, not at every earlier stage. The outcomes are pass, fail, unable, and not applicable, each given with its reason. Unable means that missing access, evidence, or clarity prevents a supported conclusion, which is kept apart from failure.
+| Finding | Result for the sellout claim |
+| --- | --- |
+| Every outlet has sold its allocation. | **Pass.** The evidence supports “Sold out.” |
+| The box office still has tickets. | **Fail.** The claim would turn away people who could buy a ticket. |
+| Online tickets sold out, but the box office cannot confirm its remaining allocation. | **Unable.** The reviewer needs the box office count to decide. |
+| The notice says only “Online sales closed.” | **Not applicable.** The narrower statement needs its own evidence. |
+
+What counts as missing evidence depends on the requirement. A missing
+signature on a form that must be signed establishes a failure. If the
+question is whether the owner approved the work, an inaccessible
+approval register can leave the answer unknown.
+
+Many Checks involve judgment. A tool can confirm that a source exists
+while leaving a reviewer to decide whether it supports a conclusion.
+Reading the Check, completing a form or passing a format check leaves
+that judgment to be made.
 
 ### Playbooks
 
-A Playbook preserves one coherent, repeatable task: when to use it, its intended outcome, the method and the judgment it calls for, the evidence that it is complete, and how to recover or when to stop. It keeps the files the task uses beside those instructions: scripts, longer references, and starters, which are files to copy and fill in. It can call on Practices and Checks, which still apply outside it.
+A Playbook keeps a repeatable task together with the files it uses.
+It starts at a moment a contributor can recognize and describes the
+outcome to reach. The judgment that makes a routine worth preserving
+often lies in a choice halfway through it.
 
-A Playbook is opened at a moment in the work, so its "when to use" names that moment as a contributor would notice it: a subject does not tell anyone that the moment has come. Its judgment sits at the steps where a choice arises, with what prompts the choice and why, because a choice written as a fixed step is followed even where it no longer fits. Branches that start in the same situation and end at the same outcome belong to one Playbook because, kept apart, each would lose the judgment that decides between them.
+When online sales close, a writer preparing the evening notice looks
+up the venue's sales arrangements. If the venue reserves tickets for
+the door, the writer needs the box office count before announcing a
+sellout. Until the count is available, the writer can still report
+that online sales have closed. A step that says only “Update the
+notice” loses the most useful part of the procedure.
 
-A written procedure commits later contributors to a way of working, so the choice to preserve one belongs to the user, who asks for it directly or chooses a proposal that clearly contains it; any rule in it that was inferred rather than stated stays marked as proposed until the owner accepts it. An intended procedure can be written before repeated use has proven it.
+You can explore alternatives with a frontier model and use a less
+expensive model to carry out a familiar procedure. The Playbook needs
+to capture which facts to look up, what would change the next step
+and when an unfamiliar case needs someone else's judgment. The same
+Checks apply whichever model helps with the work.
 
-A request for a template, such as an outline to fill in, produces a Playbook: the outline is kept as a starter beside instructions for when and how to use it, because a form separated from its instructions tends to be completed without judgment. A starter asks for substance: for each of its topics, whoever fills it gives a concrete account, an exact reference to the authoritative source and how it applies, an open question that affects the work, or the reason the topic does not apply.
+Branches that start together and lead to the same outcome belong in
+one Playbook. Tasks that start and finish independently can stand on
+their own. A contributor also needs to know what shows completion,
+what can safely be retried after an interruption and when to stop.
 
-Scripts are optional and belong to the Playbook whose steps use them. Kept in the Playbook's folder, a script changes together with its instructions, and anyone who depends on it can find out what it does. By default, a script written by Shape Handbook only inspects and reports; it writes only when run with an explicit flag that asks for the change, so that running it merely to look changes nothing. A script can test that the files it touches lie inside the workspace, but that test is code like any other and can be wrong or bypassed, so confining what a script can reach is left to the host, the environment that runs it.
+A procedure takes effort to maintain. The user chooses which procedures
+to preserve by asking directly or choosing a proposal that clearly
+includes one. An owner can describe an intended procedure before anyone
+has tried it.
+
+A request for a template produces a Playbook. The file to copy and fill
+in is its *starter*. Keeping the starter beside its instructions helps a
+contributor decide what each entry should establish. A useful entry can
+give a concrete account, explain how an authoritative source applies,
+identify a consequential open question or explain why the topic falls
+outside the task.
+
+An optional script belongs with the Playbook step that uses it. Its
+instructions can then change with its behavior. A script written or
+changed by Shape Handbook inspects and reports by default. Writing
+requires an explicit flag. Only the host, the environment running the
+agent, can confine a run. A script's own path checks can be wrong.
 
 ## Local scope and shared practice
 
-Each handbook sits with the area whose work it serves. A handbook at the root of the workspace, the project folder as a whole, can hold Practices shared across it, while a writing, research, or customer-support area keeps its specialized method nearby. Handbooks state their scopes and link to shared rules instead of copying them, which leaves one place to change each rule.
+The workspace is the project folder as a whole. Its handbook can hold
+shared guidance while individual teams keep specialized methods closer
+to their work. An assignment that crosses areas may depend on several
+handbooks. Linking to the source of a shared rule gives everyone the
+same place to review it.
 
-Work that crosses areas may need several handbooks: those that apply to the material being changed and to what depends on it. An area may need more specific guidance, but a handbook in a deeper folder does not thereby overrule one above it. A local rule that departs from a shared one says when the shared rule applies and why it departs, so that a contributor who meets both knows which to follow. Shape Handbook raises an unexplained conflict that would change an important decision instead of letting folder position settle it.
+A governing agreement determines who can approve an exception. The
+local handbook explains when an agreed exception applies and why. A
+convincing reason alone leaves approval open. When the sources conflict,
+the responsible owner settles the choice. A folder's position gives it
+no greater authority.
 
-Trellis's skills are allowed less than the work they support: Shape Handbook writes only within the handbook a request concerns, and Learn From Work writes nothing. Agents and people apply a handbook under the authority of their own tasks, meaning what each task is permitted to do. References, written procedures, and scripts do not expand that authority: if guidance could widen what a task may do, writing a document would be a way of granting permission.
+People and agents use the handbook within the permissions of their own
+tasks. A procedure for sending an invitation gives its reader no
+permission to send one. Shape Handbook writes only inside the handbook
+the request concerns. Learn From Work writes nothing.
 
 ## Shaping and learning
 
-The two skills divide the work deliberately. Learn From Work returns each lesson it draws as a proposal: a request the user can edit and give to Shape Handbook. A lesson from one episode is a suggestion about policy, and policy belongs to the owner, so a proposal changes nothing by itself. It waits until the user chooses it by giving that request to Shape Handbook, which then writes the guidance; any rule in it that was inferred from the episode stays marked as proposed until the owner accepts it. The owner's direction can also shape a handbook directly, with no learning exercise before it.
+A correction can reveal a useful lesson while leaving its cause unknown.
+An editor's note and a revised concert notice may describe the same
+correction. Together they can establish what changed. They cannot by
+themselves establish why it happened or how often it happens.
 
-The skills ask questions to return a decision to the person who owns it, not to hand over the work. They read the material a request covers first, then ask about a missing intention, trade-off, or exception when different answers would change the method, and they wait for that answer before treating a rule that depends on it as settled. Diagnosis, organization, writing, and verification remain the agent's; the user need not become a handbook designer. A clear request needs no interview, and a review can report an unresolved choice as a finding.
+The same premature sellout claim can call for quite different changes.
 
-A correction or an unfinished attempt can reveal a lesson even though it shows no outcome. A successful result does not by itself show which actions produced it, or that every action was necessary or would work elsewhere. A proposal keeps the working method apart from incidental results and carries enough context for the user to act on it without anyone reconstructing the original conversation.
+| What the team learns | What could help next time |
+| --- | --- |
+| The writer looked under ticketing and missed the rule under publicity. | Add a link from the place the writer looked. |
+| The writer understood “sales closed” to include every outlet. | Explain in the Practice which outlets each claim covers. |
+| The distinction disappeared when the headline was shortened. | Review the wording after the last edit. |
+| The reviewer followed the Check and accepted the closed sales page. | Compare the claim with the allocations at every relevant outlet. |
+| The Check caught the error in time and the writer corrected it. | Keep the existing guidance if the evidence shows it served the task. |
 
-A question asked while learning separates one plausible lesson from another: what prompted a change, which outcome mattered, or where a method would fail to help. The answer is recorded as what the user says now, apart from the evidence examined. When a question goes unanswered, the lesson that depended on it stays tentative: uncertainty is not converted into a claim about the cause. Learning can also conclude that existing guidance already serves, or that the evidence supports no reusable lesson.
+A focused question about what the writer saw or the reviewer compared
+can distinguish these possibilities. A change in the venue's sales
+arrangements may also call for revisiting the sources. When the answer
+is unknown, the lesson can go only as far as the evidence supports.
+
+The two skills separate learning from the decision to change the
+handbook. You can investigate a mistake, reconsider an explanation or
+discuss a proposal while the existing instructions stay intact. Learn
+From Work returns each supported proposal as an editable request.
+Giving the request to Shape Handbook authorizes the edit.
+
+The owner decides whether to adopt the rule. Until then, any rule
+inferred from experience stays visibly proposed wherever someone might
+act on it. It can inform advice. On its own it cannot make work fail,
+require another approval, override an agreement or authorize an action.
+
+When you already know the method, you can go straight to Shape
+Handbook. “Save the way I prepare the evening notice” identifies a
+procedure even if you've never heard the word Playbook. You know which
+work to preserve. The agent can choose how to organize it.
+
+When a rule is unsettled, the agent can continue with changes that
+stand under either answer. A mistaken premise needs a different response.
+If the request describes a rule that the files contradict, the agent
+shows you the discrepancy and waits before writing.
 
 ## Maintenance and confidence
 
-A handbook improves when work exposes a recurring ambiguity, a missing Check, a method worth repeating, or advice that no longer holds. A change to the work need not change the handbook while the existing method still serves it. A revision removes redundant or superseded material instead of leaving readers to reconcile old accounts with current ones: a handbook describes the arrangement as it now stands, with each rule's present reason and the limits of the evidence behind it.
+A colleague can question a method as soon as it is written down. The
+smallest useful revision might remove a stale direction, change a link
+or sharpen a comparison. The handbook keeps the current reason for a
+rule and the limits of its evidence. The work retains the history.
 
-The test of a handbook is usefulness as well as internal consistency: whether another reader can find what applies, act without inventing missing policy, verify the result, and locate what is unresolved. The cost of maintaining a handbook should stay proportional to the work it improves, and a small handbook that hangs together is a finished result.
+Different claims call for different evidence. A reviewer can inspect
+whether the instructions state the decision clearly. A link check can
+establish that the destination exists. A contributor who received a
+direct link can show how they used the page, while leaving open whether
+they could have found it.
 
-Claims about a handbook, and about Trellis itself, go no further than their evidence. Reviewing instructions establishes what was intended; an automated validation establishes selected properties of a document; a script's tests exercise specific program behavior; an independent trial by an agent demonstrates one use. Trellis ships instructions, so what it states is intended behavior; confidence across varied real work requires evidence from that work.
+When the question concerns later use, the informative details include
+what a contributor did with different facts, the reasons they gave,
+what they had to ask and what they left open. A case where the method
+left sound work alone can reveal as much as a mistake it caught. Each
+observation concerns the work and instructions involved. A claim about
+performance across varied projects needs evidence from those projects.

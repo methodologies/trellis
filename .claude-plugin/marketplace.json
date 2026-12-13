@@ -10,7 +10,7 @@
     {
       "name": "trellis",
       "source": "./",
-      "description": "Keep the guidance agents need close to the work they do.",
+      "description": "Keep a handbook for the work you do with AI agents.",
       "category": "productivity"
     }
   ]

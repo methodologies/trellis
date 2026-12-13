@@ -1,15 +1,20 @@
-# [Working concern or reader question]
+# [A decision the reader will recognize]
 
-[The decision this Practice helps with, and when it applies.]
+[Name the situation in which this choice comes up and who makes it.]
 
 ## Practice
 
-[The distinction or convention, and how it changes what a contributor does. Include the exceptions that matter and what is uncertain.]
+[Describe the fact that matters, the choice it leads to and why. If a
+similar case needs a different response, identify what changes the answer.
+Mark an inferred rule as proposed here, where someone would act on it.]
 
 ## Related guidance
 
-[Link the work's files and the shared Practices that apply. Where this departs from a shared rule, say when the shared rule applies and why the exception exists; do not copy the shared rule.]
+[Link to the source of current facts and the shared guidance that applies.
+For an exception, identify the agreement that permits it, where it applies
+and the reason.]
 
 ## Standing and rationale
 
-[Mark an inferred rule that matters as proposed. For adopted guidance, give the current reason and the limits of its evidence, not the story of how it was found.]
+[Identify what the owner has settled, what remains open and any limit on
+the evidence. Keep the current reasoning with the choice it explains.]

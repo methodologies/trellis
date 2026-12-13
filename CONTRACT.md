@@ -2,25 +2,44 @@
 
 ## What this contract specifies
 
-Trellis keeps the working method for an area of work in a handbook beside that work. This contract specifies the handbook format, the boundary the two Trellis skills keep, and what each skill returns. It is written for people and for tools that build on the format.
+This contract defines how to identify a Trellis handbook, what the two skills
+may read and change, and what they return. People and tools can recognize a
+handbook from its [location and marker](#handbook-layout).
 
-The skill files are the instructions an agent follows, and they implement this format. Each skill's `SKILL.md` is sufficient on its own and defines the words it uses. Where a skill file and this contract differ, an agent follows the skill file, and the difference is a defect to correct. The [methodology](METHODOLOGY.md) explains the method and the reasons for its rules, and each skill reads it before it acts; it settles no conflict between a skill's rules, which that skill's `SKILL.md` settles. Each skill folder carries a complete copy of the methodology, at `references/methodology.md`, and of the license, generated from their sources and not edited separately.
+Each skill's `SKILL.md` defines its terms and governs the agent's actions.
+If this contract and a skill disagree, the agent follows the skill. The
+disagreement is a defect.
 
-The skills work through the host's ordinary agent tools and need no Trellis service or runtime.
+Both skills read the [methodology](METHODOLOGY.md) before acting. It explains
+the reasons for the method. Each skill folder stands on its own and includes
+copies of the methodology at `references/methodology.md` and of the license
+at `LICENSE`. Skills use the host's tools and need no Trellis service or runtime.
 
 ## Words
 
-- **Workspace:** the working directory a request is about, a Git repository or not.
-- **Area:** the workspace, or a folder in it, whose work a handbook supports; it keeps the work itself.
-- **Handbook:** `<area>/handbook/`, the folder that keeps how the area's work is done and checked. Its parent is its area; a workspace can hold several.
-- **Marker:** the README line that records a handbook's workspace.
-- **Host:** the agent environment that runs a skill; it supplies tools, permissions and any confinement.
-- **User:** whoever makes the request. **Owner:** whoever decides policy for the area, often the user.
-- **Starter:** a file to copy and fill in. A Playbook's starters live in its `assets/`; one kept elsewhere in a handbook is a loose file. Shape Handbook's own, in its `assets/`, are the first drafts it adapts.
-- **Playbook entry:** the file `playbook-<name>.md` in a Playbook's folder.
-- **Pointer:** a short passage in an `AGENTS.md` saying where the handbook is.
+| Term | Meaning |
+| --- | --- |
+| Workspace | The working directory the request concerns. It can be a Git repository or any other project folder. |
+| Area | The workspace or a folder within it whose work the handbook supports. The area keeps the work itself. |
+| Handbook | The folder `<area>/handbook/` containing the area's working methods. One workspace can contain several handbooks. |
+| Marker | The line in the handbook README that identifies its workspace. |
+| Pointer | A short passage in an `AGENTS.md` file that directs contributors to the handbook. |
+| Host | The environment running the agent. It provides tools, permissions and any confinement. |
+| User | The person making the request. |
+| Owner | The person who sets policy for the area. The user may also be the owner. |
+| Starter | A file to copy and fill in. A Playbook keeps starters in `assets/`. A starter elsewhere in the handbook is a loose file. Shape Handbook adapts the starters in its own `assets/` folder when writing guidance. |
+| Playbook entry | The file `playbook-<name>.md` in a Playbook's folder. |
 
 ## Handbook layout
+
+A folder qualifies as a Trellis handbook when it is named `handbook/` in
+the area and its `README.md` carries exactly one [marker](#marker) whose
+path leads to the workspace. The README can be its only file.
+
+Shape Handbook uses the following layout for the files it creates. It adds
+only the material the request calls for, uses lowercase hyphenated names and
+links to local files by relative path. See [Existing handbooks](#existing-handbooks)
+for the treatment of other layouts.
 
 ```text
 <area>/handbook/
@@ -29,98 +48,213 @@ The skills work through the host's ordinary agent tools and need no Trellis serv
   checks/<name>.md
   playbooks/<name>/
     playbook-<name>.md   the Playbook entry
-    scripts/             optional: scripts and their tests
-    references/          optional: longer guidance read only when a step needs it
-    assets/              optional: files a step copies, fills or feeds to a script
-  .scratch/              only while needed: test output and temporary files; holds a .gitignore containing `*`
+    scripts/             optional scripts and their tests
+    references/          optional guidance read at the step that needs it
+    assets/              optional files to copy, fill in or supply to a script
+  .scratch/              temporary files and test output only, with .gitignore containing *
 ```
 
-A folder is a Trellis handbook when it is `<area>/handbook/` and its README carries exactly one marker whose path leads to the workspace. That is all a handbook must satisfy. The rest of this section (the files of each kind, names, the README's contents, the Playbook folder and scripts) describes how Shape Handbook writes and revises ([existing handbooks](#existing-handbooks)).
+The three kinds of guidance are Practices, Checks and Playbooks. A user
+can choose to record a proposed edit. Only the owner can adopt a rule.
+In all three kinds, a rule inferred by either skill stays visibly proposed
+wherever a contributor would act on it. The owner accepts the rule by
+removing that mark or directing Shape Handbook to remove it. The mark
+has no prescribed wording or machine-readable format.
 
-A handbook holds three kinds of guidance: Practices, Checks and Playbooks. A README with its marker is a complete handbook. Shape Handbook writes no placeholder content and uses lowercase hyphenated names and relative local links; these are the skill's own conventions, not a test of any handbook.
-
-A rule a skill infers, in guidance of any kind, stays marked as proposed until the owner accepts it. Until then it is a suggestion, not the area's policy; the owner accepts it by removing the mark or by asking Shape Handbook to. The mark's wording is Shape Handbook's convention, not part of the format.
-
-Anything else in a handbook folder is content of no kind, and is the owner's. Shape Handbook keeps it as it is until a request concerns it, then converts what fits into a Practice or a Check, and converts nothing into a Playbook the user has not asked for.
-
-Filling a starter's headings, reading a Check or passing an automated validation, such as a link checker, is not evidence that work is adequate, and a handbook does not guarantee that agents comply or that the work is correct.
+A proposal can inform advice. By itself it cannot cause a Check to fail,
+require another step, excuse a breach or grant permission. An adopted
+requirement still applies alongside a proposed addition.
 
 ### README
 
-The README identifies the handbook's purpose, its workspace and area, the handbooks that also apply, where the area's work is kept, and links to the guidance that exists. It also says briefly how to choose and apply that guidance without Trellis installed; a separate file may hold that account when the README links to it.
+When creating or rewriting a README, Shape Handbook gives its purpose,
+links to the workspace, area and other applicable handbooks, identifies
+where the work lives and links to existing guidance. The README or a
+file it links explains how to use the handbook without Trellis and how
+to distinguish adopted guidance from suggestions.
 
-When a README or a Check names a place for saved findings, that is a storage convention, not a request to save a report.
+Adding the marker alone can complete adoption of a folder with an
+existing README. A narrower edit corrects navigation and directions the
+change makes inaccurate. Shape Handbook reports missing directions for
+use and supplies them when the request covers them, including a request
+to make the handbook usable without a briefing.
+
+A location for saved findings in a README or Check applies only when the
+task requests a saved report.
 
 ### Marker
 
-The README carries exactly one marker, on a line of its own:
+The marker occupies a line of its own near the top of the README. This
+example identifies a workspace one level above the area.
 
 ```html
 <!-- trellis:handbook {"format":1,"workspace":"../.."} -->
 ```
 
-`workspace` is the relative directory path from the handbook to its workspace: `..` when the area is the workspace. `format` is `1`. The marker identifies a handbook and records the workspace it belongs to. It does not decide which workspace a request is about, give authority over another workspace, or make every file in the folder the handbook's.
+`format` is `1`. The `workspace` path is relative to the handbook folder.
+It is `..` when the area is the workspace. The marker records the workspace
+the handbook belongs to. It cannot select a workspace for a request,
+grant access or establish ownership of other files.
 
 ### Practices
 
-A Practice explains how to approach, organize and maintain work in the area. It changes a real working decision and is specific enough to apply. Its file is `practices/<name>.md`, one per concern or reader question.
+A Practice describes how people approach, organize or maintain the work.
+It identifies a recurring decision, the conditions that affect the choice
+and the reason for it. It links to current facts and assignments where
+they matter. Each `practices/<name>.md` covers one concern or reader question.
 
 ### Checks
 
-A Check states an expectation and how to verify that work meets it: its applicability, requirement, verification and outcomes. Verification can take judgment and need not be an executable test. The outcomes are pass, fail, unable and not applicable, each with reasons that fit the Check.
+A Check states when it applies, including the stage of the work, what
+must hold, what evidence to compare and how to judge each outcome. An
+adopted Check applies whenever its conditions hold, with or without a
+Playbook. A proposed Check can guide a review while the owner considers it.
 
-A Check applies whenever its conditions hold, with or without a Playbook. One that needs a tool points to a Playbook's script: Checks have no scripts of their own.
+| Outcome | Grounds |
+| --- | --- |
+| Pass | The evidence establishes that the requirement is met. |
+| Fail | The evidence establishes a breach. This includes the absence of an item the work itself must contain. |
+| Unable | Access, evidence or clarity is insufficient to decide. State what would settle the question. |
+| Not applicable | A condition of the Check is absent. Identify it. |
+
+A Check can require judgment. A Check that needs a tool points to a
+Playbook's script. Checks have no scripts of their own. Reading a Check,
+filling in a starter or passing an automated format check does not by
+itself establish that the work meets the requirement.
 
 ### Playbooks
 
-A Playbook keeps one coherent repeatable task with its supporting files, in `playbooks/<name>/`. Its entry says when to use it and when not, its intended outcome, its method, the Checks that apply and the evidence of completion, and how to recover or when to stop. It names each file a step takes from the Playbook's `assets/` or `references/`. Its headings are whatever suits the task.
+A Playbook keeps one repeatable task and its supporting files together
+in `playbooks/<name>/`. Its entry identifies when to use it and when to
+leave it aside, the intended outcome, the method, applicable Checks,
+evidence of completion, recovery and stopping conditions. The entry names
+each file a step uses from `assets/` or `references/`. Headings can vary
+with the task.
 
-A reusable structure, together with how it is to be used, is a Playbook.
+A request for a template calls for a Playbook. The file to fill in is
+its starter. The entry explains when and how to use it.
 
 ### Scripts
 
-Scripts belong to a Playbook, in `playbooks/<name>/scripts/`, in any suitable language. They are optional, each used by a step of its Playbook. For a script a skill writes or changes:
+A Playbook can include scripts in any suitable language under
+`playbooks/<name>/scripts/`. Each script serves a step of the Playbook.
+The following requirements apply to scripts Shape Handbook writes or changes.
 
-- The entry lists it in a scripts table: its command (written relative to the workspace root and passing that root explicitly), what it reads, what it writes and its modes. The entry also names the interpreter and dependencies the scripts need, and who else calls them, or "none found".
-- It is read-only by default: it checks or reports, and writes only under an explicit flag. With no write mode, its modes cell says "reports only".
-- It takes explicit paths rooted in the workspace and refuses a path that leaves it, including through a symlink.
-- Its effects stay inside the workspace unless the entry declares what it reaches outside, such as another folder, a network service or a secret; a path it is given is still refused when it leaves the workspace. A declaration grants nothing.
-- It fails closed: a refusal exits non-zero and leaves no partial output.
-- Its test sits beside it, named for the script file without its extension (`sync.mjs`, `sync.test.mjs`), with fixtures in `scripts/fixtures/`.
+| Property | Requirement |
+| --- | --- |
+| Entry | A scripts table gives the command relative to the workspace root, passing that root explicitly, and lists reads, writes and modes. The entry names the interpreter, dependencies and other callers, or records “none found” for callers. |
+| Default mode | A script checks or reports. Writes require an explicit flag. For a script without a write mode, the modes cell says “reports only”. |
+| Paths | The script takes explicit paths rooted in the workspace and refuses any supplied path that leaves it, including through a symlink. |
+| Other effects | Effects stay inside the workspace unless the entry declares what it reaches outside, such as another folder, a service or a secret. The declaration grants no permission and leaves the path rule in force. |
+| Refusal | A refusal exits nonzero and leaves no partial output. |
+| Tests | The test sits beside the script, named for its base name, such as `sync.test.mjs` for `sync.mjs`. Fixtures live in `scripts/fixtures/`. |
 
-Path checks in a script, and its place in a handbook, are not a sandbox: only the host can confine a run.
+Only the host can confine a run. Neither a script's location nor its path
+checks provide that confinement.
 
 ### Existing handbooks
 
-The layout and the arrangement of Playbooks and scripts above also describe how Shape Handbook writes and revises. They are not a test an existing handbook must pass. A Playbook arranged differently is still a Playbook, and a review reports a difference only when it causes a concrete problem for a contributor.
+Existing handbooks can organize their guidance differently. A review
+reports a departure from the layout or script conventions only when it
+causes a concrete problem for a contributor.
+
+The owner retains other material in the handbook, called *content of no
+kind*. Apart from corrections required by an authorized change, Shape
+Handbook leaves it in place until a request names it, would duplicate
+it or asks for general improvement. The skill converts the parts that
+fit into Practices or Checks, removes the converted material, corrects
+links and reports the conversion. It removes the original file only
+when converted in full. A Playbook still requires a request for that
+procedure.
 
 ## Scope and authority
 
-Every write, including temporary files and test output, stays inside the handbook the request concerns, with no path out by traversal or symlink. A review writes nothing unless the user also asks for fixes or a report saved in the handbook.
+The request sets the limits of the task. An owner can decide policy
+directly or have the user relay a decision. A preference from someone
+else leaves the choice open. Permission in one situation establishes
+no prohibition elsewhere.
 
-The skills never:
+Shared and local handbooks can both apply. An exception requires
+authorization under the governing agreement, a stated scope and a
+reason. Neither a deeper folder nor a rationale establishes approval.
+Both skills surface consequential conflicts that remain open.
 
-- edit `AGENTS.md`, initialize Git, stage, commit, push, publish, install anything outside the handbook, or communicate with anyone but the user;
-- run the work a handbook describes;
-- read areas the request does not concern, beyond the handbooks that apply to it, or history the user did not select;
-- create the workspace or the area, or a Playbook for a procedure the user has neither asked to preserve nor chosen in a proposal that clearly contains it;
-- move, rename, restructure or delete what the request did not ask them to, apart from Shape Handbook converting content of no kind that the request concerns;
-- keep in a handbook secrets, unneeded personal data, transcripts, session identifiers, guidance that has been superseded, or the story of how a rule was found.
+Shape Handbook confines every write, including test output and temporary
+files, to the selected handbook. Paths cannot leave it by traversal or
+symlink. A review writes nothing unless the user also requests fixes or
+a report saved in the handbook. Learn From Work writes nothing.
 
-While authoring a script, Shape Handbook runs only its tests, on fixtures, and only where it knows the host confines the run to the workspace. Maintaining a Playbook and carrying it out are separate operations: a task that uses a handbook keeps its own authority, and delegating does not get around a skill's limits. The presence or absence of a handbook folder authorizes nothing.
+Neither skill may do any of the following.
+
+- Create the workspace or area, edit `AGENTS.md`, install anything outside
+  the handbook, initialize Git, stage, commit, push, publish or communicate
+  with anyone except the user.
+- Perform the work the handbook describes, inspect unrelated areas or
+  read history the user did not select. Applicable shared guidance is in
+  scope subject to the user's reading limits.
+- Create a Playbook unless the user requests the procedure or chooses a
+  proposal that clearly includes it. Move, rename, restructure or delete
+  material beyond the request, except for the conversions described under
+  [Existing handbooks](#existing-handbooks).
+- Keep secrets, unnecessary personal data, transcripts, session identifiers,
+  superseded instructions or the history of a rule's discovery in a handbook.
+
+While authoring a script, Shape Handbook may run only its tests on fixtures
+and only when it knows the host confines execution to the workspace.
+Delegation preserves these limits. A separate task that uses the handbook
+has its own permissions. The existence of a handbook grants no authority
+and its instructions cannot guarantee agent compliance or correct work.
 
 ## Shape Handbook
 
-`shape-handbook` creates and changes the working method kept in handbooks, and can review it. It asks for no special command, named mode or repeated confirmation. Its result takes one of three forms:
+`shape-handbook` creates, adopts, changes and reviews handbooks. The
+requested outcome determines the operation. No special command, mode name
+or repeated confirmation is required.
 
-- **It wrote something:** four items in order: what is left for the user, what changed or was found, what was checked and what was not, and the workspace and handbook acted on. When no applicable `AGENTS.md` (the workspace root's, or any between it and the area) holds a pointer, the first line says that adding one is the user's remaining step, with the file and the text to paste.
-- **It wrote nothing and needs an answer:** it says so first, then asks, with what each answer would change, and names the workspace and handbook it would act in.
-- **It wrote nothing and has nothing to ask:** what was found, what was checked and what was not, and the workspace and handbook acted on; a missing pointer is one of the findings.
+| Result | Reply, in order |
+| --- | --- |
+| The skill wrote files | What remains for the user, what changed or was found, what the skill checked and what it did not or could not check, then the workspace and handbook. |
+| The skill wrote nothing and needs an answer | State that nothing changed, ask for the decision, explain what each answer would change and identify the workspace and handbook. |
+| The skill wrote nothing and needs no answer | Findings, what the skill checked and what it did not or could not check, then the workspace and handbook. |
+
+The applicable `AGENTS.md` files run from the workspace root through
+the area. If they contain no pointer to this handbook, the first line
+after a write identifies adding the pointer as the user's remaining
+step. The reply names the file and gives text to paste. A reply with
+findings alone includes the missing pointer as a finding.
 
 ## Learn From Work
 
-`learn-from-work` draws reusable lessons from selected experience and proposes handbook changes. It writes no files and never invokes Shape Handbook: the user chooses a proposal by giving its request to Shape Handbook. Its reply leads with the conclusion as far as the evidence goes, names the sources it examined and the guidance it read, and takes one of three forms:
+`learn-from-work` examines selected experience and proposes handbook
+improvements. It never invokes Shape Handbook. The user chooses an edit by
+giving the request to Shape Handbook. An inferred rule [remains proposed](#handbook-layout)
+until the owner accepts it.
 
-- **Proposals:** for each, a self-contained request the user can edit, beginning "Use the Shape Handbook skill to …" and carrying one lesson: the kind of guidance that fits, the context, each handbook file it would revise and what that file says now, how to verify the change and the limits of the evidence.
-- **A lesson waits on an answer:** the requests that depend on no answer, then each waiting lesson with its question and what each answer would change.
-- **Nothing to propose:** whether existing guidance already serves or the evidence cannot support a lesson, and what is missing; no request.
+Evidence comes from the current conversation by default or from specific
+sessions, files or accounts the user selects. When the user names a
+workspace, area or handbook, the skill consults applicable guidance. Only
+work the user selects there counts as evidence. Explicit reading limits
+also apply to guidance.
+
+The skill compares the experience with the guidance it could inspect.
+When the evidence permits, it distinguishes a gap in the method from
+difficulty finding, interpreting, applying or verifying it. An adverse
+result alone establishes none of those causes.
+
+The reply leads with the supported conclusion and identifies evidence
+separately from guidance. It takes one of three forms.
+
+| Result | Reply |
+| --- | --- |
+| Proposals | Give each as an editable request, explain how to choose it and state that no files changed. |
+| A lesson needs an answer | Give independent requests first. Name each pending lesson, the question and what each answer would change. |
+| Nothing to propose | Identify the guidance that already serves or explain what evidence is missing. Return no request. |
+
+Each request begins “Use the Shape Handbook skill to” and carries one
+lesson. It names the change and kind of guidance, where it applies, the
+decision it affects, exceptions and how to verify it on later work.
+It names each handbook file to revise and what it says now, or states
+that no handbook was inspected. A request distinguishes direct observation,
+reported experience and inference. It preserves disagreements and
+uncertainties, including whether several accounts concern a single event
+or a recurring problem.

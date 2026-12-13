@@ -1,37 +1,175 @@
 # Trellis
 
-**Keep the guidance agents need close to the work they do.**
+<!-- markdownlint-disable MD033 -->
+<p align="center">
+  <img
+    src="assets/trellis-transparent.svg"
+    alt="A young vine growing on a fan trellis"
+    width="480"
+  >
+</p>
+<!-- markdownlint-enable MD033 -->
 
-Trellis keeps the working method for an area of work in a handbook beside that
-work. The area's files hold its drafts, notes, plans, and records; its handbook,
-the `handbook/` folder inside the area, holds how that work is approached,
-carried out, and reviewed. A handbook helps the next contributor or agent find
-the methods a task depends on, understand what to check, and judge what the
-evidence supports. As work exposes recurring problems, you can refine that
-guidance for future tasks.
+Trellis helps you build on what you learn as you work with AI agents.
 
-A handbook holds three kinds of guidance:
+As a project takes shape, so does your way of working on it. You learn
+which details matter, where a familiar approach breaks down and how to
+spot a mistake in an otherwise convincing result.
 
-- **Practices:** guidance for approaching work and making recurring decisions
-  consistently.
-- **Checks:** expectations to assess whenever they apply, with guidance on how to
-  verify them.
-- **Playbooks:** instructions for recurring tasks, including when to use them,
-  the decisions involved, and how to check the result, with any starter files and
-  scripts the task uses.
+Much of that judgment develops in conversation with an agent. You can
+return to the finished work months later and find little trace of what
+it took to get it right.
 
-Trellis provides two skills, sets of instructions that your agent follows:
+With Trellis, you and your agents keep a handbook alongside the work.
+It describes how you approach a task, why you make the choices you do
+and how you judge the result.
 
-| Skill | Use it to |
-| --- | --- |
-| [Shape Handbook](skills/shape-handbook/SKILL.md) (`shape-handbook`) | Set up, adopt, change, or review a handbook, keeping its contents consistent. |
-| [Learn From Work](skills/learn-from-work/SKILL.md) (`learn-from-work`) | Examine experience you select and propose handbook improvements for you to choose. |
+## A handbook for your work
+
+It can take an afternoon to discover something worth a single sentence
+in your handbook. A **Practice** captures a judgment you expect to make
+again, including the circumstances that would lead you to choose
+differently.
+
+Once you know how a result can go wrong, you can often describe how to
+catch the mistake. A **Check** sets out what you expect and the evidence
+that would tell you whether the work measures up. It applies however
+you or your agent went about the task.
+
+Sometimes the most valuable thing you worked out is the procedure
+itself. A **Playbook** keeps the steps together with the decisions you
+make along the way, the files you use and the Checks that tell you
+when the result is ready.
+
+## How the handbook develops
+
+You can begin with a method you already trust or develop one in the
+course of a project. Trellis gives your agent two skills.
+
+[**Shape Handbook**](skills/shape-handbook/SKILL.md) helps you put the
+method into words. You can ask it to explain a recurring choice, review
+existing guidance or bring related instructions into agreement when
+you change your mind.
+
+[**Learn From Work**](skills/learn-from-work/SKILL.md) looks back over
+work you choose. A correction may reveal a distinction worth keeping.
+It may also show that a Check did exactly what you wanted. You decide
+which suggestions to carry forward.
+
+## The next time you do the work
+
+Your handbook lives in `handbook/`, a folder of Markdown files in your
+project. The work itself stays in its own files. When a procedure depends
+on a fact that changes, the handbook points to the source.
+
+You can come back to the handbook with a different agent and pick up
+where your thinking left off. A procedure you worked out with a frontier
+model can guide a less expensive model through familiar cases, with the
+same Checks and a clear point at which to ask for help.
+
+A colleague can read your reasoning, point out an exception and propose
+a change without ever seeing your sessions. Anyone with access to the
+files can use the handbook without installing Trellis.
+
+## Use a handbook
+
+[Install Trellis](#install) to use the skills. Choose an existing project
+folder as your workspace. A handbook can serve the whole project or a
+particular area. If your project has a `research/` folder with no
+handbook yet, try this request.
+
+> Set up a handbook for research/. Use this project folder as the workspace.
+> Include a check for claims that go beyond what our sources support.
+
+Shape Handbook creates `research/handbook/README.md` and the guidance
+the request calls for. If you also keep a project handbook,
+link to shared rules there. A local exception needs agreement from
+whoever can authorize it, along with its scope and reason.
+
+### Give the next contributor a way in
+
+Keep the handbook with the project. Its README leads you to the
+guidance for the task. To give agents the same starting point, link
+to it from the instructions they read. When no applicable `AGENTS.md`
+points to the handbook, Shape Handbook gives you the text and tells you
+where to add it. If your agent reads a different instruction file, you
+can add “Read `AGENTS.md` and follow it” there.
+
+Apply each adopted Check whenever its conditions hold, even outside a
+Playbook. For a research claim, compare the wording with the evidence.
+If a source contradicts the claim, point out the discrepancy. If the
+source is restricted, say what someone with access needs to confirm
+and what remains open. Filling in a review form alone settles neither
+case.
+
+### Improve the method
+
+When you know what should change, ask Shape Handbook to make
+the edit. Ask for a Playbook to preserve a procedure. A request for a
+template also creates a Playbook, with the file to fill in, called a
+*starter*, beside its instructions.
+
+When you have a piece of work to learn from, use Learn From Work. It
+starts with the current conversation unless you select particular
+sessions, files or accounts of work. Naming a workspace helps the agent
+find the guidance. Choose separately which work there it may examine.
+
+The lesson might call for a clearer rule or a better way to find it.
+If a mistake passed review, the agent can suggest a stronger Check.
+It can also explain why the existing guidance already serves. To record
+a proposal, give its editable request to Shape Handbook.
+
+The person responsible for policy in the area decides whether to adopt
+a rule. You can relay that decision. An inferred rule stays visibly
+proposed until the owner removes the mark or asks Shape Handbook to
+remove it. Recording a suggestion makes it available for discussion.
+A proposed Check alone cannot block anyone’s work.
+
+### Start with existing guidance
+
+Ask Shape Handbook to adopt an existing `handbook/` folder to keep
+its contents and identify its workspace. It creates a README if needed
+and adds a marker, a line hidden in the rendered Markdown. Ask for a
+README rewrite if you want new directions for contributors.
+
+**A general request to improve a handbook authorizes edits.** Shape
+Handbook can turn loose notes into Practices or Checks, remove the
+material it moved and delete a fully converted file. It reports each
+conversion. A narrower request leaves loose notes in place unless it
+names them or would duplicate them. Name any files you want left
+unchanged. For findings alone, ask for a review.
+
+## Scope and control
+
+Shape Handbook edits only the handbook you select. After an edit it
+reports what remains for you, what changed, what it checked and left
+unchecked, and where it worked. Learn From Work writes no files and
+never calls Shape Handbook. Both skills use decisions already in the
+sources and ask about unresolved choices that would change the result.
+
+Neither skill performs the work a handbook describes. A contributor
+using a Playbook still needs permission for the actions it describes.
+
+### Before running a script
+
+A Playbook can include scripts. Review the command, inputs, outputs
+and modes in its scripts table. Check the entry for anything the script
+reaches outside the workspace, such as another folder or a web service.
+
+- A script Shape Handbook wrote or changed reports by default. Run it
+  first without its write flag. Treat other scripts as capable of writing
+  even with no flag and no table entry.
+- Allow writes only where the host confines the agent to the workspace.
+  If you cannot establish confinement, keep writes and scripts that
+  reach outside the workspace disabled.
+- Confirm that your task permits any access outside the workspace.
+  Describing that access in a Playbook grants no permission.
 
 ## Install
 
-Use the plugin flow of your agent host, such as ChatGPT, Claude Code, Cursor, or
-Gemini CLI, to install both skills together, or install the standalone skills.
-They need no service, account, or runtime of their own.
+Install both skills as a plugin for your agent or choose
+[standalone skills](#standalone-skills). Trellis needs no service,
+account or runtime of its own.
 
 ### ChatGPT and Codex
 
@@ -41,7 +179,7 @@ session and ask ChatGPT or Codex to use Trellis. See the official
 [plugin installation guide](https://learn.chatgpt.com/docs/plugins#install-and-use-a-plugin).
 
 To install from GitHub using the Codex CLI, add this repository's marketplace
-and install Trellis from a terminal:
+and install Trellis from a terminal.
 
 ```sh
 codex plugin marketplace add methodologies/trellis
@@ -54,7 +192,7 @@ Start a new agent session after installation.
 
 ### Claude Code
 
-Run these commands inside Claude Code:
+Run these commands inside Claude Code.
 
 ```text
 /plugin marketplace add methodologies/trellis
@@ -62,13 +200,13 @@ Run these commands inside Claude Code:
 ```
 
 Choose the installation scope when prompted, then follow the activation message
-or start a new session. Claude Code prefixes plugin skill names with `trellis:`;
-for example, use `/trellis:shape-handbook`. See the official
+or start a new session. Claude Code prefixes plugin skill names with `trellis:`.
+For example, use `/trellis:shape-handbook`. See the official
 [plugin installation guide](https://code.claude.com/docs/en/discover-plugins).
 
 ### Cursor
 
-For a local plugin, clone this repository into Cursor's local plugin directory:
+Clone the repository into Cursor’s local plugin directory.
 
 ```sh
 git clone https://github.com/methodologies/trellis.git ~/.cursor/plugins/local/trellis
@@ -76,13 +214,13 @@ git clone https://github.com/methodologies/trellis.git ~/.cursor/plugins/local/t
 
 Restart Cursor or run **Developer: Reload Window**, then open **Customize** to
 check that both skills are present. Local plugin imports must be allowed by your
-host settings; a marketplace installation with the same name takes precedence.
+host settings. A marketplace installation with the same name takes precedence.
 See [Cursor's local plugin instructions](https://cursor.com/docs/plugins#test-plugins-locally).
 You can also use the standalone installation below with Cursor as the target agent.
 
 ### Gemini CLI
 
-Run this in a terminal, then start a new Gemini CLI session:
+Run the command in a terminal, then start a new Gemini CLI session.
 
 ```sh
 gemini extensions install https://github.com/methodologies/trellis
@@ -94,7 +232,7 @@ official [extension reference](https://geminicli.com/docs/extensions/reference/)
 ### Standalone skills
 
 With a GitHub CLI that supports [`gh skill install`](https://cli.github.com/manual/gh_skill_install),
-you can install Trellis from a copy you clone:
+you can install Trellis from a local clone.
 
 ```sh
 git clone https://github.com/methodologies/trellis.git
@@ -103,113 +241,19 @@ gh skill install ./trellis --from-local --all --agent codex --scope user
 
 Replace `codex` with `claude-code`, `cursor`, or `gemini-cli` for another host.
 To install it for one project only, run this from that project's folder, giving
-the path to your clone:
+the path to your clone.
 
 ```sh
 gh skill install <path-to-your-clone> --from-local --all --agent codex --scope project
 ```
 
-Installing from your clone uses exactly the files you cloned; installing straight
+A local install uses the files in your clone. Installing directly
 from GitHub without naming a version may give you the latest tagged release
 instead of the newest changes.
 
 Each complete `skills/<name>/` directory can also be copied into a skill location
 supported by your host. Keep its references and assets with it. Use the host's
-skill selector or invocation syntax; prefixes vary by host.
-
-## Use a handbook
-
-Choose a workspace, which is the project folder you are working in, and the area
-a handbook should serve: the workspace itself or an existing folder in it, such
-as `research/`. Ask Shape Handbook to set up the area's `handbook/`, to adopt an
-existing folder of guidance as one, or to change one that already exists.
-Adopting keeps your files and adds a marker to the folder's README, creating the
-README if there is none: one hidden line that identifies the folder as a
-handbook and records its workspace. A file that is not yet a Practice, a Check
-or a Playbook stays as it is, apart from correcting a statement a change makes
-false, until a request names it, would duplicate it or asks to improve the
-handbook. Shape Handbook then moves what fits into a Practice or a Check,
-removes what it moved from the original, reports each change, and leaves what
-fits neither where it is. For example:
-
-> Set up a handbook for research/. Use this project folder as the workspace. Include
-> a check for clear writing and claims supported by sources.
-
-Setup creates the handbook README and only the folders the request needs.
-Different areas can have their own handbooks and link to shared guidance.
-
-Agents find a handbook through a pointer: a short passage in `AGENTS.md`, the
-instruction file agents read in a project. Shape Handbook never edits that file.
-When the project has no pointer to the handbook, it gives you the passage and
-names the file to put it in, and placing it is your remaining step. If your
-agent reads a different instruction file instead (ask it which file it reads),
-add a line there such as “Read `AGENTS.md` and follow it.”
-
-The handbook README explains how to use its contents without Trellis installed.
-Future contributors follow the guidance relevant to their task, perform the
-Checks that apply to it, and ask the owner (whoever decides the area's policy,
-often you) about consequential unresolved decisions. A rule a Trellis skill
-inferred from your files or your work, rather than one you or the owner stated,
-is marked as proposed: it is a suggestion until the owner accepts it, by
-removing the mark or by asking Shape Handbook to.
-
-Ask for the outcome you need; you do not need to name a kind of guidance. For
-example:
-
-- “Refine the team handbook so meeting follow-ups are clear and easy to review.”
-- “Save our weekly research-summary procedure as a Playbook in the research handbook.”
-- “Review these handbooks for overlap and conflicting practices, without changing them.”
-- “Learn from this customer-support conversation and propose improvements to how we work next time.”
-
-The skills inspect selected material first and ask focused questions when your
-answer would change a working rule or lesson. They do not ask again about a
-decision you have already made, in the request or in the area's files. After a
-write, Shape Handbook reports first what remains for you to do, then what
-changed, what it checked and what it did not, and where it acted. When it has
-written nothing because it needs your answer, it says so first. Learn From Work
-incorporates your answers into its conclusion and proposals, or explains why no
-durable change is warranted.
-
-A Playbook lives in `playbooks/<name>/`, as `playbook-<name>.md` with any
-scripts, references, and starter files beside it. Checks apply whether or not a
-Playbook exists, and a handbook holds only the guidance its work needs.
-
-## Scope and control
-
-Shape Handbook writes only inside the selected handbook; review-only requests
-produce findings without file changes. Learn From Work writes nothing and never
-invokes Shape Handbook: it returns each proposal as a request you can edit, and
-you choose a proposal by giving that request to Shape Handbook. Learn From Work
-uses the current conversation, specific sessions you select, or accounts of work
-and files you explicitly supply.
-
-Your request authorizes the corresponding handbook edits. A Playbook is created
-only when you ask to preserve a procedure or choose a proposal that contains one.
-Asking for a template is such a request: the result is a Playbook that explains
-when and how to use the template, with the starter file inside. Creating the
-Playbook does not carry out its work. People and agents apply handbook material
-within their ordinary tasks; a handbook permits nothing those tasks did not
-already permit.
-
-Scripts are optional and live with their Playbook. A script Shape Handbook
-writes only checks and reports, unless it is run with a flag that asks it to
-change files. It stays inside the workspace unless its Playbook says what else
-it reaches, such as another folder or a web service, and saying so does not
-allow it: the task that runs the script must already be allowed that reach.
-Before a script runs, ask your agent to show you its row in the Playbook's
-scripts table, which gives what it reads, what it writes and the flag that makes
-it write, and what the Playbook says it reaches outside the workspace. Have it
-run first without that flag, so that it only reports. A script Shape Handbook
-did not write or change may have no row and may write without any flag; treat it
-as one that writes. If you are not sure your agent is limited to the workspace,
-treat it as not limited: do not let it run a script in its write mode, or one
-that reaches outside. Run a script in its write mode only where your agent host
-limits it to the workspace, and one that reaches outside only in a task that is
-allowed that reach.
-
-Reading a Check or completing a starter does not establish that the work meets
-its expectations: that takes the actual verification, with a statement of what
-the evidence does not show.
+skill selector or invocation syntax. Prefixes vary by host.
 
 ## Documentation and license
 

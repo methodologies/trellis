@@ -1,31 +1,45 @@
-# [Repeatable task]
+# [Name the repeatable task with a verb]
 
-[What this Playbook helps accomplish. Adapt the headings to the task.]
+[State what this Playbook helps someone accomplish. Adapt the headings
+to the task.]
 
 ## When to use
 
-[The moment that calls for this Playbook, as someone would notice it during the work rather than the subject it concerns; its prerequisites; and when not to use it.]
+[Name the event a contributor will recognize, any prerequisites and
+the cases where this procedure does not apply.]
 
 ## Intended outcome
 
-[What should exist or be established, and what counts as complete.]
+[Describe the result and how someone can recognize completion.]
 
 ## Method
 
-[The inputs, who may do what, where the work's files are, and the Practices that apply. Then what to look at first, and the phases. Write each choice at the step where it arises: what the reader will see, what to do, and why. Link the work's current requirements, decisions and results; do not copy them. Name each file a step takes from this Playbook's `assets/` or `references/`.]
+[Identify the inputs, permissions, current work files and relevant
+Practices. Link to the sources of changing facts and requirements.
+State what to inspect first.]
+
+[Give the steps in the order the task needs. Put each choice where it
+arises. Describe what the reader can observe, what to do and why. Mark
+inferred steps as proposed. Name each file the step takes from `assets/`
+or `references/`.]
 
 ## Checks and completion evidence
 
-[Link the Checks that apply and say what evidence establishes the outcome. Completing the steps does not establish success.]
+[Link applicable Checks. State the evidence that establishes completion
+and any limits on what the contributor can verify.]
 
 ## Recovery and stopping
 
-[The failures that matter, safe retries, recovery, and the conditions that call for a stop.]
+[Explain how to tell what has already happened, what can safely be
+repeated and when a decision needs fresh judgment. Name what must be
+resolved before continuing.]
 
 ## Scripts
 
-[Leave this section out when the Playbook has no scripts. Name the interpreter and dependencies the scripts need, what any of them reaches outside the workspace, and who else calls them, such as a workspace command or CI, or "none found".]
+[Omit this section if there are no scripts. Name the interpreter,
+dependencies, access outside the workspace and other callers such as
+workspace commands or CI. If there are no known callers, say “none found”.]
 
-| Command, from the workspace root | Reads | Writes | Modes |
+| Command from the workspace root | Reads | Writes | Modes |
 | --- | --- | --- | --- |
-| [the command, relative to the workspace root and passing that root] | [its inputs] | [nothing by default; under its write flag, the files it names] | [checks by default and the flag that writes, or "reports only"] |
+| [Give the command with the workspace root as an explicit argument.] | [Inputs] | [Outputs under the write flag, if any] | [Default check and explicit write flag, or “reports only”] |

@@ -1,7 +1,7 @@
 {
   "name": "trellis",
-  "version": "1.0.0",
-  "description": "Keep the guidance agents need close to the work they do.",
+  "version": "1.1.0",
+  "description": "Keep a handbook for the work you do with AI agents.",
   "author": {
     "name": "Vamsi Alluri",
     "email": "vamsi.a@methodologies.xyz"
@@ -20,8 +20,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Trellis",
-    "shortDescription": "Give agents clear standards for doing and reviewing work.",
-    "longDescription": "Trellis keeps how your work is done and checked in a handbook beside the work, so the next person or agent can pick it up. Shape Handbook writes down the Practices, Checks and requested Playbooks you ask for, asks about the decisions only you can make, and can review a handbook without changing it. Each handbook's README explains its use without Trellis installed. Learn From Work looks at the work you select, asks about missing context when it would change a lesson, and proposes improvements for you to choose. Handbook edits stay inside the selected handbook; review-only requests and learning change no files. You and your agents carry out the work itself, under your tasks' own permissions.",
+    "shortDescription": "Build on what you learn working with agents.",
+    "longDescription": "Keep a handbook alongside your work. Use it to explain choices you expect to make again, define what to check and preserve procedures that took time to work out. Come back with a different agent or share your reasoning with a colleague. Shape Handbook writes and revises guidance inside the selected handbook. A review alone leaves files unchanged. Learn From Work examines experience you select and suggests improvements without editing files. You choose what to record. You and your agents carry out the work under the permissions of each task.",
     "developerName": "Vamsi Alluri",
     "category": "Productivity",
     "capabilities": [
@@ -29,12 +29,13 @@
       "Write"
     ],
     "websiteURL": "https://github.com/methodologies/trellis",
+    "supportURL": "https://github.com/methodologies/trellis",
     "privacyPolicyURL": "https://github.com/methodologies/trellis/blob/main/PRIVACY.md",
     "termsOfServiceURL": "https://github.com/methodologies/trellis/blob/main/TERMS.md",
     "defaultPrompt": [
-      "Write down how we do this work, so the next person can pick it up.",
+      "Write down how I approach this work and what I check before calling it ready.",
       "Review our handbook for confusing or conflicting advice, without changing it.",
-      "What should we learn from this work? Suggest handbook changes for me to choose."
+      "Find lessons from this work and suggest handbook changes I can choose from."
     ],
     "brandColor": "#4E7D3A",
     "composerIcon": "./assets/trellis-icon.svg",

@@ -1,15 +1,38 @@
 # Write a Practice
 
-A Practice says how to approach a kind of work in this area: who is responsible for what, which distinctions matter, how to write, which method to choose, how to read evidence. It earns its place when it changes a real decision; advice that is merely true does not.
+Start with a choice someone makes in this area. A Practice can explain
+who takes responsibility, which source to trust, how to interpret evidence
+or how to express a distinction that matters to readers.
+
+Describe what the contributor can see when the choice arises. State what
+to do and why. If two cases look alike but call for different choices,
+name the fact that separates them. Use an illustration only where it
+helps someone recognize the distinction in different circumstances.
+
+Keep lasting responsibilities separate from current assignments. A
+Practice can explain how to identify who can approve a change. Link to
+the record that names the approver for the current project. If the
+assignment changes tomorrow, only that record should need an edit.
 
 ## What makes a rule adopted
 
-Existing instructions are evidence of what has been adopted. Repeated behavior can prompt a proposal; it does not show that a rule was adopted, that it helps or what caused a result. Keep apart what was observed, what was intended and what you interpret. Do not turn an incidental example, or the way files happen to be arranged, into policy.
+Find the instruction that governs the work and the agreement that allows
+any exception. A local explanation can give the reason for an exception
+without establishing the authority to make it.
+
+Repeated behavior can suggest a proposal. It cannot tell you on its own
+what the owner intended, what helped or what caused a result. Distinguish
+observations from interpretations. Mark an inferred rule as proposed
+where a contributor would act on it. Keep existing obligations visible
+alongside the suggestion.
 
 ## Where it goes
 
-Use `practices/<name>.md`, one file per concern or reader question. Say when the Practice applies, what should change the reader's action and which exceptions matter. Keep each detail in the one file that holds it and the way in short, so that a reader can start where the task requires, with no set reading order.
+Use `practices/<name>.md`, one file for each concern a reader would look
+up. Give the file a title they can recognize from the work. State when
+the Practice applies and the exceptions that matter. Link to related
+guidance so the reader can start here without reading the whole handbook.
 
-When the request also needs a Check, change both and link them instead of repeating either: see [Checks](checks.md).
-
-[This skill's Practice starter](../assets/practice.md) gives a first shape.
+Adapt the [Practice starter](../assets/practice.md). If the request also
+changes a [Check](checks.md), update both and link them. Keep the reason
+for the choice here and the means of verifying it in the Check.

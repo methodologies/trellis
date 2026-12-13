@@ -1,19 +1,49 @@
 # Write a Check
 
-A Check states an expectation for work and how to verify it. It applies whenever its conditions hold, with or without a Playbook. Verifying may take judgment. A tool can support a Check without making its judgment; a Check that needs one points to a script in a Playbook and keeps no script of its own.
+Give a reviewer a way to decide whether the work meets one expectation.
+An adopted Check applies whenever its conditions hold, including outside
+a Playbook. Use `checks/<name>.md`. Adapt the [Check starter](../assets/check.md)
+to the work.
 
 ## What a Check says
 
-Write `checks/<name>.md` with headings that suit the expectation. It says when it applies and what it excludes, the one requirement to judge, how to verify it, and what each outcome means; [this skill's Check starter](../assets/check.md) has a prompt for each.
+Identify the requirement, who established it and the stage and conditions
+it covers. Link to the source of the requirement and the Practice that
+explains it where available. Mark inferred additions as proposed. A
+suggestion can inform advice. Only an adopted obligation can make work fail.
 
-Pass needs evidence that the expectation is met. Fail needs evidence that it is not. Unable means that missing access, evidence or clarity prevents a supported conclusion. Not applicable means the conditions do not hold. Fit these meanings to the Check, each with its reason and what to do next; the labels alone are not enough.
+Tell the reviewer where to look, what to compare and how much the
+comparison needs to cover. For a publication credit, matching one
+photographer's name to the register can still leave a second photograph
+uncredited. If every view needs attribution, trace each view to its source
+and compare the visible credit with the photographer for that view.
 
-Link a Practice for the reason behind a Check, and the work's requirement for its exact meaning. When the request also needs a Practice changed, change both.
+When a tool helps, explain what its result establishes and what the
+reviewer still needs to judge. Link to the relevant Playbook script.
+A Check holds no script of its own.
+
+Give each outcome grounds the reviewer can recognize and a useful next
+action.
+
+| Outcome | Grounds | What to report |
+| --- | --- | --- |
+| Pass | The evidence establishes the requirement. | Which comparison established it. |
+| Fail | The evidence shows a breach, including a required item missing from the work. | What falls short and how to correct it. |
+| Unable | Access, evidence or clarity prevents a decision. | What would settle the question. |
+| Not applicable | A condition of the Check is absent. | Which condition and why. |
 
 ## Findings, status and overlap
 
-Say where saved findings belong without requiring a report from a task that asked for findings in the response: a storage convention adds nothing to what a task was asked to produce or allowed to write.
+Match the expectation to the stage. A precise open question may be enough
+in a draft. A claim of readiness calls for evidence at that stage.
 
-Fit the Check to the work's stated status. A precise open question can complete a draft while the decision behind it stays open. A readiness Check applies when someone claims readiness, not at every stage before that.
+Read the wording with a plausible mistake in mind. Then vary one fact to
+make the result acceptable. A separate photograph may need a second credit
+where a crop of the original can share the first. If the proposed comparison
+cannot tell the cases apart, refine it or state its limit. This is a review
+of the wording. It requires no new sections or work on the user's files.
 
-Merge Checks whose conditions and meaning of failure cannot be told apart, and keep separate the ones that can. Before finishing, ask whether a later reviewer could explain each outcome from evidence.
+Combine Checks only where the conditions and meaning of failure coincide.
+Update a related Practice when the request calls for it. Identify where
+a requested report belongs if known. Return response-only findings in the
+response.

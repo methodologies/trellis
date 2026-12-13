@@ -1,4 +1,4 @@
 interface:
   display_name: "Learn From Work"
-  short_description: "Learn from work for next time"
-  default_prompt: "Use $learn-from-work to tell me what we should learn from this work, and suggest handbook changes for me to choose."
+  short_description: "Find lessons worth keeping in a handbook"
+  default_prompt: "Use $learn-from-work to identify what helped here and suggest any handbook changes worth keeping."

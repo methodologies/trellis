@@ -1,47 +1,94 @@
 # Review the handbook
 
-A review asks whether the handbook is useful, coherent and worth its upkeep. It runs nothing: read with the host's file tools, and where only a shell can list or read, run read-only commands and nothing else.
+Decide whether a contributor can use the handbook to do better work.
+Read with the host's file tools. Where only a shell can list or read,
+use read-only commands and nothing else. Run no scripts or procedures.
 
-A missing handbook is a finding, not a reason to create one. When the user also asked for changes, the findings guide them under the other references.
+A review alone returns findings. Report a missing handbook. Create one
+only on a request for setup. If the user also asks for fixes, apply the
+relevant references to the changes they authorized.
 
-**A general request to improve a handbook** uses this page to assess, then writes what the assessment shows is worth doing. Read its README and the guidance it holds; every section below supplies questions, and "The findings" gives the form. Correct what the sources settle (a statement the owner's direction contradicts, a broken link, navigation to something that does not exist), rewrite guidance a contributor could misread, and add the Practices and Checks the work needs, marking any rule you infer as proposed. Convert content of no kind as the skill's write boundary says. Create no Playbook, and move nothing else that looks misplaced: report it. Report what you did not change as findings, each with the smallest useful next step; changing nothing is a valid result.
+**A general request to improve a handbook includes edits.** Assess the
+README and guidance using the sections below. Correct what the sources
+settle, including a contradicted statement or broken link. Clarify
+passages a reader could misinterpret. Add the Practices and Checks the
+work needs, marking inferred rules as proposed. Follow the
+[write boundary](../SKILL.md#the-write-boundary) for loose material.
+Create no Playbook. Report other misplaced material without moving it.
+
+Identify the findings that remain after the edits. Removing a broken
+link to a promised tone guide still leaves the owner to decide how
+the publication should sound. Name that missing decision. If no edit
+would help, explain why.
 
 ## Coverage
 
-Cover the README, Practices, Checks, Playbooks with their scripts, references and assets, and anything else in the folder, or the narrower scope the user sets. Report what you left out; with too much for one pass, work in stated batches, never a silent sample.
+Review the README, Practices, Checks, Playbooks and everything else in
+the folder, including scripts, references and assets. Respect a narrower
+scope from the user. If you need several passes, identify each batch.
+Report omissions instead of silently sampling.
 
-Read the area's files when a finding depends on them, and say when one is unavailable. Content of no kind is not a defect. Nor is an empty folder or a handbook with only a README, unless a concrete need is unmet.
+Read the area's files when a finding depends on them. Identify any
+unavailable source. An empty folder, a loose note or a handbook with
+only a README warrants a finding only if a concrete need goes unmet.
 
 ## Assess usefulness
 
-Start from the area's work and a decision the handbook should help with: when would a contributor need this guidance, and how would they check the result? Follow the README as a reader who has only the handbook: does it say how to use what is there, and lead to the method, scope, constraints and sources a task depends on, without reconstructing past conversations? Then ask, where it bears on the request:
+Start with a decision the work requires. Follow the route a reader has
+from the README to the relevant rule and the evidence for checking the
+result. Identify what they can find without the original conversation.
+Distinguish an absent rule from one hidden behind a misleading link.
 
-- **Local relevance:** does the guidance improve a decision here enough to justify the reading, steps and upkeep it adds?
-- **Learning and upkeep:** what needs clarifying, correcting or removing given documented changes to the work, or a recurring problem in experience the user points to?
+Consider a likely mistake and a nearby case where the work should be
+acceptable. Explain what the guidance would lead a contributor to do
+in each. Separate a possible error from an observed one.
 
-These call for no matching sections and no scores. A review that finds nothing to change says why; missing history is not itself a defect.
+Weigh the benefit of clearer decisions against the reading and upkeep
+the guidance adds. A documented change in the work can justify revising
+a rule. Propose lessons in a review only from recurring problems in
+experience the user identifies. Keep those proposals distinct from
+adopted policy. A review neither invokes Learn From Work nor applies
+a proposal.
 
-Propose a lesson only from that experience, apart from adopted guidance. A review does not invoke Learn From Work, Trellis's other skill, or apply a proposal.
+These judgments need no score or matching headings. If the handbook
+serves the task as it stands, say how.
 
 ## Assess the working arrangement
 
-- **Scope:** the README's purpose; its marker (one, on its own line, with a relative path that leads to the workspace); where the work is kept; navigation and local links; a pointer in the `AGENTS.md` files that apply; each local exception to a shared rule, with its reason.
-- **Practices:** the decision each changes, when it applies, its exceptions, whether responsibilities are clear, and whether proposed and adopted guidance can be told apart.
-- **Checks:** whether each applies on its own, can be judged, has real verification and limits of evidence fit for the work's status, and gives pass, fail, unable and not applicable a meaning.
-- **Playbooks:** whether a contributor could tell from its "when to use" when to open it; whether it produces one outcome or only covers a subject; whether the choices the task calls for show at the steps where they arise or are reduced to fixed steps; whether its completion can be seen in evidence; and the Checks it calls, and how it recovers and stops. For a starter: whether its use is explained, it prompts for substance, and sample wording is apart from adopted policy.
+| Inspect | Trace |
+| --- | --- |
+| Scope and discovery | The purpose, location of work, navigation and links, applicable `AGENTS.md` pointer and one marker on its own line with a relative path to the workspace. For each local departure, find the agreement authorizing it, its scope and its reason. |
+| Authority | Follow each proposal into the README, Practices, Checks, Playbooks and starters. Flag a suggestion that becomes a requirement, grounds for failure or permission to act without adoption. |
+| Practices | Identify the decision, conditions, responsible person and exceptions. |
+| Checks | Verify independent applicability, evidence suited to the stage, a comparison the reviewer can make and meaningful grounds for Pass, Fail, Unable and Not applicable. |
+| Playbooks | Locate the event that triggers the task, intended result, choices in the steps, applicable Checks, completion evidence, recovery and stopping points. Check that a starter elicits substance and keeps sample wording separate from policy. |
 
-Compare the pieces for overlap, contradiction, reasoning split across files, copied shared rules and mismatched scope: each rule needs one place. An open question can complete a draft without settling the decision.
+Compare related material for contradictions, duplicated rules, mismatched
+scope or reasoning split across files. A draft can identify an open
+question adequately while the decision remains open.
 
 ## Scripts and layout
 
-Compare each script's source with what its Playbook entry says: its command, what it reads and writes, its modes, and what it reaches outside the workspace. Look for implicit targets, paths or symlinks that leave the workspace, and undeclared reach. Say what reading alone cannot show; a script's own path checks are not a sandbox.
+Read each script beside its entry. Compare the command, inputs, writes,
+modes and reach outside the workspace. Identify implicit targets, paths
+or symlinks that leave the workspace and any undeclared access. Report
+what inspection alone cannot establish. Path checks cannot confine a run.
 
-The layout in [Playbooks](playbooks.md) is how this skill writes, not a test an existing handbook must pass. Report a difference only when it causes a concrete problem for a contributor, such as a script nobody can find or run safely, or a starter nobody knows how to use.
+The [Playbook layout](playbooks.md) guides new writing. Report a different
+layout only if it causes a problem, such as a script nobody can find or
+a starter nobody knows how to use.
 
 ## Evidence of staleness
 
-Base a finding about upkeep on evidence: guidance that conflicts, a broken reference, a stated replacement, an observed failure, a changed requirement, or a script that does not do what its Playbook says. Age, or missing data about use, shows nothing. A claim that a method works needs evidence.
+Ground a finding in a conflict, broken reference, stated replacement,
+observed failure, changed requirement or disagreement between script
+and instructions. Age or missing usage data alone establishes no defect.
+A claim that a method works needs evidence.
 
 ## The findings
 
-In the report's second item, state the scope and what you covered, then each finding with its path, evidence, consequence for the work and smallest useful next step for the user. Group them as shown defects (a contradiction, a false statement, a broken link), decisions the owner has not made, proposed improvements (missing orientation among them) and open uncertainty.
+In the findings part of the [report](../SKILL.md#report), state the
+scope and what you covered. Group findings into demonstrated defects,
+decisions for the owner, proposed improvements and remaining uncertainty.
+For each, give the path, evidence, consequence and smallest useful next
+step. Missing orientation can warrant a proposed improvement.
